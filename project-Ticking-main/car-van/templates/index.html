@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>Parking Status</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f8f8f8; }
+    h1 { text-align: center; }
+    .slot {
+      padding: 10px;
+      margin: 10px auto;
+      width: 300px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .free { background: #d4f8d4; color: #2d7a2d; }
+    .occupied { background: #f8d4d4; color: #a12d2d; }
+  </style>
+</head>
+<body>
+  <h1>📊 Parking Status</h1>
+  <div id="parking"></div>
+
+  <script>
+    async function loadParking() {
+      try {
+        const res = await fetch("http://127.0.0.1:5000/api/parking_status");
+        const data = await res.json();
+
+        let html = "";
+        data.forEach(slot => {
+          const statusClass = slot.occupied ? "occupied" : "free";
+          const statusText = slot.occupied ? "❌ เต็ม" : "✅ ว่าง";
+          html += `<div class="slot ${statusClass}">
+                     ช่อง ${slot.slot_index} : ${statusText}
+                   </div>`;
+        });
+        document.getElementById("parking").innerHTML = html;
+      } catch (err) {
+        console.error("โหลดข้อมูลไม่สำเร็จ:", err);
+      }
+    }
+
+    // โหลดข้อมูลทุก 2 วินาที
+    loadParking();
+    setInterval(loadParking, 2000);
+  </script>
+</body>
+</html>
