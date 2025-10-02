@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>User Dashboard</title>
+</head>
+<body>
+  <h1>ยินดีต้อนรับ {{ session['username'] }}</h1>
+
+<h2>🚗 รถที่สามารถจองได้</h2>
+<table border="1">
+  <tr>
+    <th>ทะเบียน</th>
+    <th>รุ่น</th>
+    <th>สี</th>
+    <th>สถานะ</th>
+    <th>การจัดการ</th>
+  </tr>
+  {% for car in cars %}
+  <tr>
+    <td>{{ car.plate_number }}</td>
+    <td>{{ car.model }}</td>
+    <td>{{ car.color }}</td>
+    <td>{{ car.status }}</td>
+    <td>
+      {% if car.status == "Available" %}
+        <form action="/reserve/{{car.id}}" method="POST">
+          <button type="submit">จอง</button>
+        </form>
+      {% elif car.status == "Reserved" %}
+        <form action="/start/{{car.id}}" method="POST">
+          <button type="submit">เริ่มใช้งาน</button>
+        </form>
+      {% elif car.status == "Occupied" %}
+        <form action="/return/{{car.id}}" method="POST">
+          <button type="submit">คืนรถ</button>
+        </form>
+      {% else %}
+        กำลังคืน / ไม่สามารถทำรายการ
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h2>📜 ประวัติการใช้งาน</h2>
+<table border="1">
+  <tr>
+    <th>ทะเบียน</th>
+    <th>รุ่น</th>
+    <th>เวลาเริ่ม</th>
+    <th>เวลาสิ้นสุด</th>
+    <th>สถานะ</th>
+  </tr>
+  {% for r in rentals %}
+  <tr>
+    <td>{{ r.plate_number }}</td>
+    <td>{{ r.model }}</td>
+    <td>{{ r.start_time }}</td>
+    <td>{{ r.end_time or "-" }}</td>
+    <td>{{ r.status }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+  <a href="/logout">Logout</a>
+</body>
+</html>

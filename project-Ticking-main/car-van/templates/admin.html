@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+</head>
+<body>
+  <h1>Admin Dashboard</h1>
+
+<h2>รายการรถทั้งหมด</h2>
+<table border="1">
+  <tr>
+    <th>ทะเบียน</th>
+    <th>รุ่น</th>
+    <th>สี</th>
+    <th>สถานะ</th>
+    <th>การจัดการ</th>
+  </tr>
+  {% for car in cars %}
+  <tr>
+    <td>{{ car.plate_number }}</td>
+    <td>{{ car.model }}</td>
+    <td>{{ car.color }}</td>
+    <td>{{ car.status }}</td>
+    <td>
+      {% if car.status == "Returning" %}
+        <form action="/admin/confirm_return/{{car.id}}" method="POST">
+          <button type="submit">ยืนยันการคืน</button>
+        </form>
+      {% else %}
+        -
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h2>ประวัติการใช้งานรถ</h2>
+<table border="1">
+  <tr>
+    <th>ผู้ใช้</th>
+    <th>ทะเบียน</th>
+    <th>เวลาเริ่ม</th>
+    <th>เวลาสิ้นสุด</th>
+    <th>สถานะ</th>
+  </tr>
+  {% for r in rentals %}
+  <tr>
+    <td>{{ r.username }}</td>
+    <td>{{ r.plate_number }}</td>
+    <td>{{ r.start_time }}</td>
+    <td>{{ r.end_time or "-" }}</td>
+    <td>{{ r.status }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+</body>
+</html>
